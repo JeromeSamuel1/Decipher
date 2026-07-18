@@ -1,17 +1,19 @@
-//
-//  DecipherApp.swift
-//  Decipher
-//
-//  Created by Jerome Samuel on 7/17/26.
-//
-
 import SwiftUI
 
 @main
 struct DecipherApp: App {
+    @State private var viewModel = DebateViewModel()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            switch viewModel.phase {
+            case .setup:
+                SetupView(viewModel: viewModel)
+            case .debate:
+                DebateView(viewModel: viewModel)
+            case .results:
+                ResultsView(viewModel: viewModel)
+            }
         }
     }
 }
